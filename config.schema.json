@@ -1,0 +1,85 @@
+{
+  "pluginAlias": "FellowKettle",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Homebridge plugin for the Fellow Stagg EKG Pro / Corvo EKG Pro kettle (Bluetooth LE).",
+  "footerDisplay": "Turning a kettle on sets a one-time schedule a minute in the future; turning it off cancels that schedule.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Platform Name",
+        "type": "string",
+        "default": "Fellow Kettle",
+        "required": true
+      },
+      "kettles": {
+        "title": "Kettles",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "Kettle",
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string",
+              "default": "Kettle",
+              "required": true,
+              "description": "The name shown in HomeKit."
+            },
+            "deviceName": {
+              "title": "BLE Device Name",
+              "type": "string",
+              "placeholder": "EKG-a8-3d-54",
+              "required": true,
+              "description": "The advertised Bluetooth name of your kettle."
+            },
+            "minTemperature": {
+              "title": "Minimum Temperature (°C)",
+              "type": "integer",
+              "default": 40,
+              "minimum": 40,
+              "maximum": 100
+            },
+            "maxTemperature": {
+              "title": "Maximum Temperature (°C)",
+              "type": "integer",
+              "default": 100,
+              "minimum": 40,
+              "maximum": 100
+            },
+            "scheduleDelaySeconds": {
+              "title": "Schedule Delay (seconds)",
+              "type": "integer",
+              "default": 60,
+              "minimum": 60,
+              "description": "How far in the future to set the schedule when turning on. Rounded up to the next full minute."
+            }
+          }
+        }
+      }
+    }
+  },
+  "layout": [
+    "name",
+    {
+      "key": "kettles",
+      "type": "array",
+      "title": "Kettles",
+      "buttonText": "Add Kettle",
+      "items": [
+        "kettles[].name",
+        "kettles[].deviceName",
+        {
+          "type": "flex",
+          "flex-flow": "row wrap",
+          "items": [
+            "kettles[].minTemperature",
+            "kettles[].maxTemperature",
+            "kettles[].scheduleDelaySeconds"
+          ]
+        }
+      ]
+    }
+  ]
+}

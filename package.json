@@ -1,0 +1,48 @@
+{
+  "name": "homebridge-fellow-kettle",
+  "displayName": "Homebridge Fellow Kettle",
+  "version": "1.0.0",
+  "description": "Homebridge plugin for the Fellow Stagg EKG Pro / Corvo EKG Pro kettle (BLE)",
+  "main": "src/index.js",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --check src/index.js && node --check src/platform.js && node --check src/accessory.js && node --check src/ble.js",
+    "prepublishOnly": "npm run lint && npm run format:check && npm test"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "fellow",
+    "stagg",
+    "corvo",
+    "kettle",
+    "ble"
+  ],
+  "author": "codewhoosh",
+  "license": "MIT",
+  "engines": {
+    "homebridge": "^1.6.0 || ^2.0.0-beta.0",
+    "node": "^18 || ^20 || ^22"
+  },
+  "dependencies": {
+    "@abandonware/noble": "^1.9.2-15"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.2.0"
+  },
+  "peerDependencies": {
+    "homebridge": "^1.6.0 || ^2.0.0-beta.0"
+  },
+  "files": [
+    "src",
+    "config.schema.json",
+    "README.md"
+  ]
+}
